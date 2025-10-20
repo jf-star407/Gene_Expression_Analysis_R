@@ -1,0 +1,39 @@
+# Gene Expression Data Analysis using R
+# Author: Jannatul Firdausi Laskar
+# Description: Basic gene expression data analysis and visualization
+
+# Load libraries
+library(tidyverse)
+
+# Load dataset (example CSV — replace with your actual file)
+# You can download any public gene_expression.csv file from NCBI GEO or Kaggle
+data <- read.csv("gene_expression_sample.csv")
+
+# View first few rows
+head(data)
+
+# Check dataset summary
+summary(data)
+
+# Find top 10 highly expressed genes
+top_genes <- data %>%
+  arrange(desc(Expression_Level)) %>%
+  head(10)
+
+print(top_genes)
+
+# Visualize top 10 expressed genes
+ggplot(top_genes, aes(x = reorder(Gene, Expression_Level), y = Expression_Level)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  coord_flip() +
+  labs(title = "Top 10 Highly Expressed Genes",
+       x = "Gene",
+       y = "Expression Level")
+
+# Save the plot
+ggsave("top_genes_plot.png")
+
+# Write results to file
+write.csv(top_genes, "top_10_genes.csv", row.names = FALSE)
+
+cat("Analysis complete! Results saved as top_10_genes.csv and top_genes_plot.png\n")
